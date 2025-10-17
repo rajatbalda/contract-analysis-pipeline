@@ -2,6 +2,74 @@
 
 A focused, AI-powered contract analysis system that extracts 17 key parameters from DOCX and PDF contracts.
 
+## 🚀 **Quick Start Guide**
+
+### 0. Prerequisites & Requirements
+
+Before you start, make sure you have the following installed and configured:
+
+#### **Required Software:**
+- **Python 3.8+** - Download from [python.org](https://www.python.org/downloads/)
+- **Git** and 
+- **PowerShell**
+
+#### **Required APIs & Services:**
+- **Azure OpenAI Service** - You need an active Azure subscription with OpenAI access
+  - Create an Azure account at [azure.microsoft.com](https://azure.microsoft.com/)
+  - Deploy an OpenAI resource in Azure Portal
+  - Get your API key and endpoint from the Azure OpenAI service
+
+#### **What You'll Need from Azure OpenAI:**
+1. **API Key** - Your authentication key
+2. **Endpoint URL** - Your Azure OpenAI service endpoint
+3. **Model Name** - Usually `gpt-4o-mini` (recommended for cost-effectiveness)
+4. **API Version** - `2024-02-15-preview` (current version)
+
+#### **Required Python Packages:**
+All packages are listed in `requirements.txt` and will be installed automatically:
+
+
+### 1. Download & Setup
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/contract-analyzer.git
+cd contract-analyzer
+
+# Install Python dependencies
+pip install -r requirements.txt
+```
+
+### 2. Configure Azure OpenAI
+```bash
+# Copy the environment template
+copy env.example and save it as .env file
+
+# Edit .env file with your Azure OpenAI credentials
+# You need to get these from your Azure OpenAI service:
+AZURE_OPENAI_API_KEY=your_actual_api_key_here
+AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
+AZURE_OPENAI_API_VERSION=2024-02-15-preview
+AZURE_OPENAI_MODEL=gpt-4o-mini
+```
+
+### 3. Run Your First Analysis
+```bash
+# Open PowerShell and navigate to the project folder
+cd "C:\path\to\your\contract-analyzer"
+
+# analyze any contract file
+python enhanced_contract_pipeline.py "path\to\your\contract.docx"
+```
+
+### 4. View Results
+```bash
+# View the database
+python view_database.py view
+
+# Export to CSV
+python export_database.py
+```
+
 ## 🎯 **What This System Does**
 
 1. **Extracts text** from DOCX and PDF contract files
@@ -9,7 +77,7 @@ A focused, AI-powered contract analysis system that extracts 17 key parameters f
 3. **Stores results** in an Excel database for easy management
 4. **Exports data** to CSV for analysis and reporting
 
-## 🏗️ **Solution Architecture**
+Solution Architecture
 
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐    ┌─────────────────┐
@@ -190,3 +258,22 @@ The system creates an Excel database (`contract_database.xlsx`) with:
 - **Parameters Sheet**: Detailed parameter tracking with confidence scores
 
 Use `view_database.py` to browse contracts and `export_database.py` to create CSV exports for analysis.
+
+## 🔒 **Security & Privacy**
+
+### ✅ **Safe to Upload Publicly**
+- No hardcoded API keys or secrets in the code
+- All credentials are stored in `.env` file (excluded from git)
+- Only placeholder values in example files
+
+### ⚠️ **Important Security Notes**
+- **Never commit your `.env` file** - it contains your Azure OpenAI API key
+- **Keep your API keys secure** - they provide access to your Azure OpenAI service
+- **Monitor your API usage** - Azure OpenAI charges per token usage
+- **Review extracted data** - contracts may contain sensitive information
+
+### 🛡️ **Best Practices**
+- Use environment variables for all sensitive data
+- Regularly rotate your API keys
+- Monitor your Azure OpenAI usage and costs
+- Consider data privacy regulations (GDPR, etc.) when processing contracts
