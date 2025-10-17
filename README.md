@@ -14,7 +14,7 @@ A focused, AI-powered contract analysis system that extracts 17 key parameters f
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Contract      │    │   Python ETL     │    │   Excel         │    │   Business      │
-│   Files         │───▶|   Pipeline       |───▶|   Database      │───▶|  Intelligence   │
+│   Files          ──▶    Pipeline         ──▶    Database       ──▶    Intelligence   
 │                 │    │                  │    │                 │    │                 │
 │ • DOCX/PDF      │    │ • Azure OpenAI   │    │ • 17 Parameters │    │ • CSV Export    │
 │ • German/EN     │    │ • Text Extract   │    │ • Audit Trail   │    │ • Analysis      │
@@ -120,35 +120,35 @@ Contract Analyzer/
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                        AI CONTRACT ANALYSIS AGENT                          │
+│                        AI CONTRACT ANALYSIS AGENT                           │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
-│  📄 INPUT: Contract Text + Structured Data                                  │
-│     ├─ Raw contract text (DOCX/PDF extracted)                              │
-│     └─ Pre-extracted structured data (regex patterns)                      │
+│   INPUT: Contract Text + Structured Data                                    │
+│     ├─ Raw contract text (DOCX/PDF extracted)                               │
+│     └─ Pre-extracted structured data (regex patterns)                       │
 │                                                                             │
-│  🧠 AI PROCESSING (Azure OpenAI GPT-4o-mini):                              │
-│     ├─ System Prompt: "Legal contract analysis expert"                     │
-│     ├─ Temperature: 0.1 (low for consistency)                              │
-│     ├─ Max Tokens: 2000                                                    │
+│   AI PROCESSING (Azure OpenAI GPT-4o-mini):                                 │
+│     ├─ System Prompt: "Legal contract analysis expert"                      │
+│     ├─ Temperature: 0.1 (low for consistency)                               │
+│     ├─ Max Tokens: 2000                                                     │
 │     └─ JSON Response Format Required                                        │
 │                                                                             │
-│  📋 PARAMETER EXTRACTION (17 Key Parameters):                              │
-│     ├─ Contract Parties (2)                                                │
-│     ├─ Contract Details (Type, Name, Number, Description)                  │
-│     ├─ Contact Persons (2)                                                 │
-│     ├─ Dates (Start, End, Duration)                                        │
-│     ├─ Financial (Services, Prices, Revenue)                               │
-│     ├─ Legal (Termination, Liabilities)                                    │
-│     └─ Metadata (Extract Date, Confidence Scores)                          │
+│   PARAMETER EXTRACTION (17 Key Parameters):                                 │
+│     ├─ Contract Parties (2)                                                 │
+│     ├─ Contract Details (Type, Name, Number, Description)                   │
+│     ├─ Contact Persons (2)                                                  │
+│     ├─ Dates (Start, End, Duration)                                         │
+│     ├─ Financial (Services, Prices, Revenue)                                │
+│     ├─ Legal (Termination, Liabilities)                                     │
+│     └─ Metadata (Extract Date, Confidence Scores)                           │
 │                                                                             │
-│  ✅ VALIDATION & FALLBACK:                                                  │
-│     ├─ Primary: AI-extracted values                                        │
-│     ├─ Fallback: Structured data extraction                                │
-│     ├─ Confidence scoring per parameter                                    │
-│     └─ Error handling with graceful degradation                            │
+│   VALIDATION & FALLBACK:                                                    │
+│     ├─ Primary: AI-extracted values                                         │
+│     ├─ Fallback: Structured data extraction                                 │
+│     ├─ Confidence scoring per parameter                                     │
+│     └─ Error handling with graceful degradation                             │
 │                                                                             │
-│  📊 OUTPUT: Structured JSON with 17 parameters + confidence scores         │
+│   OUTPUT: Structured JSON with 17 parameters + confidence scores            │
 │                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
