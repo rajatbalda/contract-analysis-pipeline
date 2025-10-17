@@ -54,11 +54,17 @@ AZURE_OPENAI_MODEL=gpt-4o-mini
 
 ### 3. Run Your First Analysis
 ```bash
+
+**📁 Important:** Always save your contract files in the `upload/` folder before analyzing them.
+
 # Open PowerShell and navigate to the project folder
 cd "C:\path\to\your\contract-analyzer"
 
-# analyze any contract file
-python enhanced_contract_pipeline.py "path\to\your\contract.docx"
+# analyze the example contract
+python enhanced_contract_pipeline.py "upload\Beispielvertrag.pdf"
+
+# analyze any other contract file (save it in the upload folder first)
+python enhanced_contract_pipeline.py "upload\your_contract.docx"
 ```
 
 ### 4. View Results
