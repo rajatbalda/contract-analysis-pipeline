@@ -9,6 +9,29 @@ A focused, AI-powered contract analysis system that extracts 17 key parameters f
 3. **Stores results** in an Excel database for easy management
 4. **Exports data** to CSV for analysis and reporting
 
+## 🏗️ **Solution Architecture**
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Contract      │    │   Python ETL     │    │   Excel         │    │   Business      │
+│   Files         │───▶|   Pipeline       |───▶|   Database      │───▶|  Intelligence   │
+│                 │    │                  │    │                 │    │                 │
+│ • DOCX/PDF      │    │ • Azure OpenAI   │    │ • 17 Parameters │    │ • CSV Export    │
+│ • German/EN     │    │ • Text Extract   │    │ • Audit Trail   │    │ • Analysis      │
+│ • Multi-format  │    │ • AI Analysis    │    │ • Structured    │    │ • Reporting     │
+└─────────────────┘    └──────────────────┘    └─────────────────┘    └─────────────────┘
+                                │                        │
+                                ▼                        ▼
+                       ┌──────────────────┐    ┌─────────────────────┐
+                       │   Text Storage   │    │   Parameter         │
+                       │   (Extracted)    │    │   Tracking          │
+                       │                  │    │                     │
+                       │ • Raw text       │    │ • Confidence scores │
+                       │ • Structured     │    │ • Extraction logs   │
+                       │ • Cleaned        │    │ • Error handling    │
+                       └──────────────────┘    └─────────────────────┘
+```
+
 ## 📋 **The 17 Parameters Extracted**
 
 1. **Contract ID** - Auto-generated unique identifier
@@ -92,6 +115,43 @@ Contract Analyzer/
 3. **AI Analysis**: Azure OpenAI analyzes the contract and extracts 17 parameters
 4. **Database Storage**: Results stored in Excel with full audit trail
 5. **Export**: Data can be exported to CSV for analysis
+
+## 🤖 **AI Analysis Agent Process**
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        AI CONTRACT ANALYSIS AGENT                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  📄 INPUT: Contract Text + Structured Data                                  │
+│     ├─ Raw contract text (DOCX/PDF extracted)                              │
+│     └─ Pre-extracted structured data (regex patterns)                      │
+│                                                                             │
+│  🧠 AI PROCESSING (Azure OpenAI GPT-4o-mini):                              │
+│     ├─ System Prompt: "Legal contract analysis expert"                     │
+│     ├─ Temperature: 0.1 (low for consistency)                              │
+│     ├─ Max Tokens: 2000                                                    │
+│     └─ JSON Response Format Required                                        │
+│                                                                             │
+│  📋 PARAMETER EXTRACTION (17 Key Parameters):                              │
+│     ├─ Contract Parties (2)                                                │
+│     ├─ Contract Details (Type, Name, Number, Description)                  │
+│     ├─ Contact Persons (2)                                                 │
+│     ├─ Dates (Start, End, Duration)                                        │
+│     ├─ Financial (Services, Prices, Revenue)                               │
+│     ├─ Legal (Termination, Liabilities)                                    │
+│     └─ Metadata (Extract Date, Confidence Scores)                          │
+│                                                                             │
+│  ✅ VALIDATION & FALLBACK:                                                  │
+│     ├─ Primary: AI-extracted values                                        │
+│     ├─ Fallback: Structured data extraction                                │
+│     ├─ Confidence scoring per parameter                                    │
+│     └─ Error handling with graceful degradation                            │
+│                                                                             │
+│  📊 OUTPUT: Structured JSON with 17 parameters + confidence scores         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
 
 ## 📊 **Example Output**
 
