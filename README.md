@@ -28,7 +28,6 @@ Before you start, make sure you have the following installed and configured:
 #### **Required Python Packages:**
 All packages are listed in `requirements.txt` and will be installed automatically:
 
-
 ### 1. Download & Setup
 ```bash
 # Clone the repository
